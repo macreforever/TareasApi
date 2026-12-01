@@ -10,6 +10,11 @@ namespace TareasApi
         {
             var builder = WebApplication.CreateBuilder(args);
 
+            // Elastic Beanstalk (nginx) espera la app en el puerto 5000 por defecto.
+            // .NET 9 usa 8080 si no se configura; eso provoca 502 Bad Gateway.
+            var port = Environment.GetEnvironmentVariable("PORT") ?? "5000";
+            builder.WebHost.UseUrls($"http://0.0.0.0:{port}");
+
             // Add services to the container.
 
             builder.Services.AddControllers();
