@@ -55,7 +55,8 @@ namespace TareasApi
 
                     politica.WithOrigins(
                             "http://localhost:4200",
-                            "https://master.dhsoblr38y9ib.amplifyapp.com")
+                            "https://master.dhsoblr38y9ib.amplifyapp.com",
+                            "https://master.d2ho0lrhmqiju2.amplifyapp.com")
                         .AllowAnyHeader()
                         .AllowAnyMethod();
                 });
