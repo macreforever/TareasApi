@@ -47,7 +47,10 @@ namespace TareasApi
             {
                 opciones.AddPolicy("Angular", politica =>
                 {
-                    politica.WithOrigins("http://localhost:4200")
+
+                    politica.WithOrigins(
+                            "http://localhost:4200",
+                            "https://master.dhsoblr38y9ib.amplifyapp.com")
                         .AllowAnyHeader()
                         .AllowAnyMethod();
                 });
@@ -62,14 +65,11 @@ namespace TareasApi
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
-            if (app.Environment.IsDevelopment())
-            {
-                //app.MapOpenApi();
-                app.UseSwagger();
-                app.UseSwaggerUI();
-            }
+            app.UseSwagger();
+            app.UseSwaggerUI();
 
-            app.UseHttpsRedirection();
+            // En Elastic Beanstalk la URL pública es HTTP; no forzar HTTPS aquí.
+            // app.UseHttpsRedirection();
             app.UseCors("Angular");
 
             app.UseAuthentication();
